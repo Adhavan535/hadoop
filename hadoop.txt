@@ -1,0 +1,107 @@
+sudo apt install
+sudo apt install openjdk-8-jdk -y
+cd Downloads
+sudo tar -xzf hadoop-3.2.1.tar.gz
+sudo mv hadoop-3.2.1 /usr/local/Hadoop
+cd ..
+nano ~/.bashrc 
+ 
+# Hadoop
+export HADOOP_HOME=/usr/local/hadoop
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export JAVA_HOME=/usr/lib/jvm/....
+export PATH=$JAVA_HOME/bin:$PATH
+
+
+source ~/.bashrc
+java -version Hadoop version
+
+sudo nano $HADOOP_HOME/etc/hadoop/hadoop-env.sh
+export JAVA_HOME=/usr/lib/jvm/....
+
+
+sudo nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+<configuration>
+<property>
+  <name>dfs.replication</name>
+  <value>1</value>
+</property>
+<property>
+  <name>dfs.namenode.name.dir</name>
+  <value>file:///usr/local/hadoop/data/namenode</value>
+</property>
+<property>
+  <name>dfs.datanode.data.dir</name>
+  <value>file:///usr/local/hadoop/data/datanode</value>
+</property>
+</configuration>
+
+
+sudo nano $HADOOP_HOME/etc/hadoop/core-site.xml
+<configuration>
+<property>
+  <name>fs.defaultFS</name>
+  <value>hdfs://localhost:9000</value>
+</property>
+</configuration>
+
+sudo nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
+<configuration>
+<property>
+  <name>yarn.nodemanager.aux-services</name>
+  <value>mapreduce_shuffle</value>
+</property>
+</configuration>
+
+sudo nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
+<configuration>
+<property>
+  <name>mapreduce.framework.name</name>
+  <value>yarn</value>
+</property>
+<property>
+  <name>yarn.app.mapreduce.am.env</name>
+  <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+<property>
+  <name>mapreduce.map.env</name>
+  <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+<property>
+  <name>mapreduce.reduce.env</name>
+  <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+</configuration>
+
+sudo chown -R tce:tce /usr/local/hadoop
+
+after chown
+sudo apt-get update(if error come ignore it)
+sudo apt-get install openssh-server
+sudo systemctl start ssh
+sudo systemctl enable ssh
+sudo journalctl -u ssh
+ssh localhost
+ssh-keygen -t rsa -P ""(check if it has space for after ssh or not)
+ssh-copy-id localhost
+ssh tce-VirtualBox
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+
+hdfs namenode -format
+start -dfs.sh
+start -yarn.sh
+jbs or jps
+mkdir ~/input
+echo "text input" >~/input/file.txt
+hdfs dfs -mkdir /input 
+hdfs dfs -put ~/input/file.txt /input
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-example-3.2.1.jar wordcount /input /output
+hdfs dfs -cat /output/part-r-00000
+
+
+
+
+
+
