@@ -92,13 +92,14 @@ chmod 600 ~/.ssh/authorized_keys
 hdfs namenode -format
 start -dfs.sh
 start -yarn.sh
-jbs or jps
+jps
 mkdir ~/input
 echo "text input" >~/input/file.txt
 hdfs dfs -mkdir /input 
 hdfs dfs -put ~/input/file.txt /input
 hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-example-3.2.1.jar wordcount /input /output
 hdfs dfs -cat /output/part-r-00000
+
 
 
 
